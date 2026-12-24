@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets (API keys)
+.env
+
+# Personal documents
+data/pdfFolder/transcript.pdf
+data/pdfFolder/12th.pdf
