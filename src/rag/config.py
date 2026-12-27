@@ -13,8 +13,7 @@ from dotenv import load_dotenv
 # Project root = the folder that contains pyproject.toml.
 # This file lives at <root>/src/rag/config.py, so we go up 3 levels:
 #   config.py -> rag/ -> src/ -> <root>
-# Using __file__ means the paths work no matter which folder you run from
-# (the notebook used "../data", which only works from inside notebook/).
+# Using __file__ means the paths work no matter which folder you run from.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Load the variables from <root>/.env (e.g. GROQ_API) into os.environ
