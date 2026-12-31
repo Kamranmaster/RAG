@@ -1,0 +1,26 @@
+# Local Weaviate for development:   docker compose up -d
+# Stop it:                          docker compose down      (data is kept in the weaviate_data volume)
+# Not needed if you use Weaviate Cloud (WEAVIATE_URL + WEAVIATE_API_KEY in .env).
+services:
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.41.3
+    command: ["--host", "0.0.0.0", "--port", "8080", "--scheme", "http"]
+    # Host ports come from WEAVIATE_PORT / WEAVIATE_GRPC_PORT (in .env) if set, the same
+    # variables config.py reads, so change them both in one place if 8080 is taken.
+    ports:
+      - "${WEAVIATE_PORT:-8080}:8080"         # REST
+      - "${WEAVIATE_GRPC_PORT:-50051}:50051"  # gRPC (the Python client uses it for queries)
+    volumes:
+      - weaviate_data:/var/lib/weaviate
+    restart: on-failure
+    environment:
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      # We send our own vectors (sentence-transformers), so no vectorizer module is needed
+      DEFAULT_VECTORIZER_MODULE: none
+      ENABLE_MODULES: ""
+      CLUSTER_HOSTNAME: node1
+
+volumes:
+  weaviate_data:
